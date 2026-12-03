@@ -1,6 +1,7 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
 
 {%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyStageBundle/components/stage') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyStageBundle/components/stage-links') -}}
 {%- endblock -%}
@@ -9,13 +10,13 @@
     <div class="block block--card demo-stage">
         <div class="toolbar toolbar--shaded toolbar--compact demo-stage--toolbar">
             <div class="toolbar--group">
-                <button type="button" class="toolbar--action" aria-label="Add a step" data-tooltip="Add a step" @click="add" v-html="renderIcon('ph:bold/plus')"></button>
-                <button type="button" class="toolbar--action" aria-label="Remove the picked ones" data-tooltip="Remove the picked ones" :disabled="!selection.length" @click="remove" v-html="renderIcon('ph:bold/trash')"></button>
+                <ds-button icon-only icon="ph:bold/plus" label="Add a step" @click="add"></ds-button>
+                <ds-button icon-only icon="ph:bold/trash" label="Remove the picked ones" :disabled="!selection.length" @click="remove"></ds-button>
             </div>
             <div class="toolbar--group">
-                <button type="button" class="toolbar--action" aria-label="Undo" data-tooltip="Undo" :disabled="!canUndo" @click="undo" v-html="renderIcon('ph:bold/arrow-counter-clockwise')"></button>
-                <button type="button" class="toolbar--action" aria-label="Redo" data-tooltip="Redo" :disabled="!canRedo" @click="redo" v-html="renderIcon('ph:bold/arrow-clockwise')"></button>
-                <button type="button" class="toolbar--action" aria-label="Back to the start" data-tooltip="Back to the start" @click="fit" v-html="renderIcon('ph:bold/arrows-in-simple')"></button>
+                <ds-button icon-only icon="ph:bold/arrow-counter-clockwise" label="Undo" :disabled="!canUndo" @click="undo"></ds-button>
+                <ds-button icon-only icon="ph:bold/arrow-clockwise" label="Redo" :disabled="!canRedo" @click="redo"></ds-button>
+                <ds-button icon-only icon="ph:bold/arrows-in-simple" label="Back to the start" @click="fit"></ds-button>
             </div>
         </div>
 

@@ -1,4 +1,5 @@
 <script>
+import DsButton from '@wexample/symfony-design-system/components/button/button.vue';
 import Stage from '@wexample/symfony-stage/components/stage/stage.vue';
 import StageLinks from '@wexample/symfony-stage/components/stage-links/stage-links.vue';
 
@@ -10,6 +11,7 @@ export default {
   template: '#vue-template-wexample-symfony-stage-demo-bundle-components-demo-stage-demo-stage',
 
   components: {
+    DsButton,
     Stage,
     StageLinks
   },
