@@ -1,6 +1,6 @@
 # symfony-stage-demo
 
-Version: 2.0.53
+Version: 3.0.0
 
 Demo pages of symfony-stage
 
